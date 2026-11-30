@@ -20,10 +20,10 @@ public class TransactionBalanceListener {
     private final JdbcTemplate jdbc;
 
     @KafkaListener(topics = "${app.kafka.transaction-topic}")
-    public void updateBalance(@Header(KafkaHeaders.RECEIVED_KEY) String accountId, String delta) {
+    public void updateBalance(@Header(KafkaHeaders.RECEIVED_KEY) String accountId, String amount) {
         jdbc.update(
                 "UPDATE account SET balance = balance + ? WHERE id = ?",
-                new BigDecimal(delta), Long.parseLong(accountId));
+                new BigDecimal(amount), Long.parseLong(accountId));
     }
 
     @Bean
