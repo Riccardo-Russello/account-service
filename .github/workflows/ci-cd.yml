@@ -22,8 +22,8 @@ jobs:
       - name: Compila, esegui i test e verifica la coverage
         run: |
           bash ./mvnw -B verify
-          test -s target/jacoco.exec || {
-            echo "::error::JaCoCo non ha prodotto dati di coverage"
+          test -s account-service-delivery/target/jacoco.exec || {
+            echo "::error::File JaCoCo mancante o vuoto in account-service-delivery/target/jacoco.exec"
             exit 1
           }
   publish:
