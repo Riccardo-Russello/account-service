@@ -12,7 +12,7 @@ import org.springframework.context.annotation.Configuration;
 public class UseCaseConfiguration {
 
     @Bean
-    AccountService accountService(
+    public AccountService accountService(
             AccountStore accounts,
             CurrentPerson currentPerson,
             PersonExistenceChecker persons,

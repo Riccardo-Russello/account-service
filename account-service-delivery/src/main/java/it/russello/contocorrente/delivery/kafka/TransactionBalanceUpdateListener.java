@@ -30,7 +30,7 @@ public class TransactionBalanceUpdateListener {
     }
 
     @Bean
-    DefaultErrorHandler transactionKafkaErrorHandler() {
+    public DefaultErrorHandler transactionKafkaErrorHandler() {
         return new DefaultErrorHandler(
                 new FixedBackOff(
                         1000L,
